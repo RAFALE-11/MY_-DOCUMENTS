@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Satvik Bhat — Biodata</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #0D1B2A;
+    --navy:     #1B3566;
+    --navy-lt:  #22428A;
+    --teal:     #1E6B72;
+    --gold:     #C8922A;
+    --gold-lt:  #E8B84B;
+    --white:    #FFFFFF;
+    --offwhite: #F5F7FA;
+    --body:     #2C3444;
+    --muted:    #6B7A99;
+    --sidebar-text: #C8D8F0;
+    --sidebar-sub:  #8AAED4;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #CBD5E0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 16px 48px;
+    color: var(--body);
+  }
+
+  /* ── Page shell ── */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: var(--white);
+    display: grid;
+    grid-template-rows: auto 4px 1fr;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+    overflow: hidden;
+  }
+
+  /* ── Name banner ── */
+  .banner {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    background: var(--ink);
+  }
+  .banner-left {
+    padding: 28px 20px 24px 28px;
+    border-right: 2px solid rgba(200,146,42,0.35);
+  }
+  .banner-left .first { font-family: 'Playfair Display', serif; font-size: 46px; color: var(--white); line-height: 1; }
+  .banner-left .last  { font-family: 'Playfair Display', serif; font-size: 46px; color: var(--gold); line-height: 1.05; }
+  .banner-right {
+    padding: 28px 28px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .banner-right .title { font-size: 14px; font-weight: 600; color: var(--sidebar-sub); letter-spacing: .04em; margin-bottom: 6px; }
+  .banner-right .tags  { font-size: 11.5px; color: #5A7898; font-style: italic; letter-spacing: .03em; }
+
+  /* ── Gold rule ── */
+  .rule { height: 4px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-lt) 60%, transparent 100%); }
+
+  /* ── Body grid ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    align-items: start;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background: var(--navy);
+    padding: 20px 18px 32px 22px;
+    min-height: 100%;
+  }
+
+  .side-section { margin-bottom: 20px; }
+
+  .side-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(200,146,42,.4);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  .side-item {
+    font-size: 11px;
+    color: var(--sidebar-text);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+  .side-item .ico { color: var(--gold); flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+
+  .side-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+  .lang-chip, .hobby-chip, .strength-chip {
+    font-size: 10.5px;
+    color: var(--sidebar-text);
+    line-height: 1.55;
+  }
+  .lang-chip::before, .hobby-chip::before, .strength-chip::before {
+    content: '◆ ';
+    color: var(--gold);
+    font-size: 8px;
+  }
+  .strength-chip::before { content: '✓ '; font-size: 10px; color: var(--gold-lt); }
+  .hobby-chip::before    { content: '♦ '; font-size: 9px;  color: var(--gold); }
+
+  .skill-item {
+    font-size: 10.5px;
+    color: var(--sidebar-text);
+    line-height: 1.6;
+  }
+  .skill-item::before { content: '▸ '; color: var(--gold); }
+
+  /* ── Main column ── */
+  .main {
+    padding: 22px 28px 28px 26px;
+  }
+
+  .section { margin-bottom: 18px; }
+
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .10em;
+    color: var(--navy);
+    text-transform: uppercase;
+    border-bottom: 2.5px solid var(--navy);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  .body-text {
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--body);
+    text-align: justify;
+  }
+
+  /* Education table */
+  .edu-table { width: 100%; border-collapse: collapse; margin-top: 2px; }
+  .edu-table thead tr { background: var(--navy); }
+  .edu-table thead th {
+    font-size: 10px; font-weight: 600; color: var(--white);
+    padding: 7px 8px; text-align: left; letter-spacing: .03em;
+  }
+  .edu-table tbody tr:nth-child(odd)  { background: var(--offwhite); }
+  .edu-table tbody tr:nth-child(even) { background: var(--white); }
+  .edu-table td {
+    font-size: 10.5px; padding: 7px 8px;
+    color: var(--body); line-height: 1.4;
+  }
+  .edu-table td.score { color: var(--teal); font-weight: 700; text-align: center; }
+  .edu-table td.qual  { font-weight: 600; color: var(--navy); }
+
+  /* Experience */
+  .exp-role  { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .exp-where { font-size: 11px;   color: var(--muted); font-style: italic; margin-bottom: 8px; }
+  .exp-list  { list-style: none; padding: 0; }
+  .exp-list li {
+    font-size: 11.5px; color: var(--body);
+    padding-left: 16px; position: relative;
+    margin-bottom: 5px; line-height: 1.55;
+  }
+  .exp-list li::before { content: '▸'; color: var(--gold); position: absolute; left: 0; font-size: 10px; top: 2px; }
+
+  /* Declaration */
+  .decl-text {
+    font-size: 11.5px; line-height: 1.65;
+    color: var(--body); text-align: justify;
+    margin-bottom: 18px;
+  }
+  .decl-sign {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .decl-sign .name { font-weight: 700; color: var(--navy); }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--navy);
+    text-align: center;
+    font-size: 10px;
+    color: var(--sidebar-sub);
+    padding: 8px 0;
+    letter-spacing: .04em;
+    grid-column: 1 / -1;
+  }
+
+  /* Print tweaks */
+  @media print {
+    body { background: none; padding: 0; gap: 0; }
+    .page {
+      width: 100%; box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ PAGE 1 ══════════════════════════════ -->
+<div class="page">
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-left">
+      <div class="first">SATVIK</div>
+      <div class="last">BHAT</div>
+    </div>
+    <div class="banner-right">
+      <div class="title">Electronics &amp; Telecommunication Engineer</div>
+      <div class="tags">Robotics &nbsp;|&nbsp; Embedded Systems &nbsp;|&nbsp; Hardware Development</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <!-- Body -->
+  <div class="body-grid">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+      <div class="side-section">
+        <div class="side-label">Contact</div>
+        <div class="side-item"><span class="ico">✆</span><span>+91 9865464547</span></div>
+        <div class="side-item"><span class="ico">✉</span><span>satvikbhat21@gmail.com</span></div>
+        <div class="side-item"><span class="ico">⌂</span><span>Banashankari, Bengaluru<br>Karnataka, India</span></div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Personal</div>
+        <div class="side-item"><span class="ico">◈</span><span>21 September 2000</span></div>
+        <div class="side-item"><span class="ico">◈</span><span>Indian</span></div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Technical Skills</div>
+        <div class="skill-item">Embedded Systems Design</div>
+        <div class="skill-item">Robotics &amp; Automation</div>
+        <div class="skill-item">Arduino / AVR Microcontrollers</div>
+        <div class="skill-item">Electronics Circuit Design</div>
+        <div class="skill-item">Circuit Analysis &amp; Simulation</div>
+        <div class="skill-item">Hardware Debugging &amp; Testing</div>
+        <div class="skill-item">Sensors &amp; Actuators Integration</div>
+        <div class="skill-item">PCB Design Fundamentals</div>
+        <div class="skill-item">IoT Concepts &amp; Applications</div>
+        <div class="skill-item">Technical Problem Solving</div>
+      </div>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="section">
+        <div class="section-label">Career Objective</div>
+        <p class="body-text">
+          A dedicated Electronics &amp; Telecommunication Engineering graduate with hands-on expertise in embedded systems, robotics, circuit design, and hardware development. Seeking a challenging role where I can apply my technical foundation and passion for electronics to build innovative solutions — while continuously growing alongside a forward-thinking organization.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Educational Qualifications</div>
+        <table class="edu-table">
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>Institution</th>
+              <th>Specialisation</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="qual">B.E. — Electronics &amp; Telecommunication</td>
+              <td>Dayananda Sagar College of Engineering</td>
+              <td>Elective: Robotics</td>
+              <td class="score">To be Updated</td>
+            </tr>
+            <tr>
+              <td class="qual">PUC — Science (12th Std.)</td>
+              <td>Kumarans PU College</td>
+              <td>—</td>
+              <td class="score">96.67%</td>
+            </tr>
+            <tr>
+              <td class="qual">SSLC (10th Std.)</td>
+              <td>Prarthana Education Society</td>
+              <td>—</td>
+              <td class="score">96.32%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Professional Experience</div>
+        <div class="exp-role">Electronics Technician / Hardware Engineer</div>
+        <div class="exp-where">E7 Electronics Hub, Bengaluru</div>
+        <ul class="exp-list">
+          <li>Diagnose, troubleshoot, and repair a wide range of electronic devices and hardware systems.</li>
+          <li>Design and test embedded systems and microcontroller-based solutions using Arduino and AVR platforms.</li>
+          <li>Provide expert technical support and hardware consultation to clients on components and engineering solutions.</li>
+          <li>Collaborate on schematic analysis, PCB debugging, and prototype development for embedded projects.</li>
+          <li>Source and evaluate electronic components, sensors, and actuators to ensure quality and compatibility.</li>
+          <li>Maintain current knowledge of industry trends in robotics, IoT, and electronics.</li>
+        </ul>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /body-grid -->
+</div><!-- /page 1 -->
+
+
+<!-- ══════════════════════════════ PAGE 2 ══════════════════════════════ -->
+<div class="page">
+
+  <!-- Banner (minimal) -->
+  <div class="banner">
+    <div class="banner-left">
+      <div class="first">SATVIK</div>
+      <div class="last">BHAT</div>
+    </div>
+    <div class="banner-right">
+      <div class="title">Continued — Page 2 of 2</div>
+      <div class="tags">satvikbhat21@gmail.com &nbsp;|&nbsp; +91 9865464547</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="body-grid">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+      <div class="side-section">
+        <div class="side-label">Languages Known</div>
+        <div class="side-two-col">
+          <div class="lang-chip">Kannada</div>
+          <div class="lang-chip">Hindi / Urdu</div>
+          <div class="lang-chip">English</div>
+          <div class="lang-chip">Tulu</div>
+          <div class="lang-chip">Malayalam</div>
+          <div class="lang-chip">Tamil (Spoken)</div>
+          <div class="lang-chip">Sanskrit</div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Strengths</div>
+        <div class="strength-chip">Strong Academic Record</div><br>
+        <div class="strength-chip">Quick Learner</div><br>
+        <div class="strength-chip">Analytical Thinking</div><br>
+        <div class="strength-chip">Effective Problem Solving</div><br>
+        <div class="strength-chip">Teamwork &amp; Collaboration</div><br>
+        <div class="strength-chip">Communication Skills</div><br>
+        <div class="strength-chip">Adaptability &amp; Resilience</div><br>
+        <div class="strength-chip">Attention to Detail</div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Hobbies &amp; Interests</div>
+        <div class="hobby-chip">Singing</div><br>
+        <div class="hobby-chip">Painting</div><br>
+        <div class="hobby-chip">Building Embedded Projects</div><br>
+        <div class="hobby-chip">Learning New Technologies</div><br>
+        <div class="hobby-chip">Robotics Experiments</div>
+      </div>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="section" style="margin-top: 8px;">
+        <div class="section-label">Declaration</div>
+        <p class="decl-text">
+          I hereby declare that all the information provided in this biodata is true, accurate, and correct to the best of my knowledge and belief. I understand that any misrepresentation or omission of facts may result in disqualification from any selection process or termination of employment. I take full responsibility for the authenticity of the details furnished above.
+        </p>
+
+        <div style="margin-top: 40px; font-size: 11.5px; color: var(--muted);">
+          <div style="margin-bottom: 6px;">Place: <strong style="color:var(--body)">Bengaluru</strong></div>
+          <div>Date: &nbsp;&nbsp;___________________________</div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: right;">
+          <div style="border-top: 1px solid var(--muted); display: inline-block; padding-top: 6px; min-width: 200px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--navy); text-align: center;">Satvik Bhat</div>
+            <div style="font-size: 10px; color: var(--muted); text-align: center;">(Signature)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    satvikbhat21@gmail.com &nbsp;|&nbsp; +91 9865464547 &nbsp;|&nbsp; Banashankari, Bengaluru, Karnataka
+  </div>
+
+</div><!-- /page 2 -->
+
+</body>
+</html>
